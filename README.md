@@ -27,6 +27,7 @@ Atividade da disciplina **Serviços WEB e API Rest**: configuração e implement
 
 A API sobe em `http://127.0.0.1:8080`.
 
+- **Tela básica (HTML):** http://127.0.0.1:8080/ — lista, cria, edita e exclui tarefas chamando a própria API, e mostra o código HTTP e as mensagens de erro de cada operação.
 - **Documentação interativa (Swagger UI):** http://127.0.0.1:8080/docs
 - **Especificação OpenAPI (JSON):** http://127.0.0.1:8080/docs/openapi.json
 
@@ -170,6 +171,11 @@ src/main/java/tasks
 ├── dto/          *Request, TarefaResponse -> contratos de entrada e saída
 ├── exception/    ApiExceptionHandler      -> respostas de erro padronizadas
 └── config/       OpenApiConfig, ClockConfig
+
+src/main/resources/static
+├── index.html    -> tela básica servida em /
+├── app.js        -> chamadas fetch para /api/tarefas
+└── style.css
 ```
 
 ## Limitações conhecidas (escopo de estudo)

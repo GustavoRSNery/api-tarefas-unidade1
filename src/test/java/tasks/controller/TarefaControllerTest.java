@@ -221,6 +221,14 @@ class TarefaControllerTest {
     }
 
     @Test
+    void telaBasicaServidaNaRaiz() throws Exception {
+        mvc.perform(get("/index.html"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("form-tarefa")));
+        mvc.perform(get("/app.js")).andExpect(status().isOk());
+    }
+
+    @Test
     void documentacaoDisponivelEmDocs() throws Exception {
         mvc.perform(get("/docs/openapi.json"))
                 .andExpect(status().isOk())
