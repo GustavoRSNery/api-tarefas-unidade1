@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "API de Tarefas - Métodos HTTP",
+    "description": "Casos de sucesso e de falha para GET, POST, PUT e DELETE. Rode em ordem (Run collection) com a API em execução.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8080" },
+    { "key": "tarefaId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Sucesso",
+      "item": [
+        {
+          "name": "POST - criar tarefa (201)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 201', () => pm.response.to.have.status(201));",
+            "pm.test('header Location presente', () => pm.response.to.have.header('Location'));",
+            "const location = pm.response.headers.get('Location');",
+            "pm.collectionVariables.set('tarefaId', location.split('/').pop());",
+            "pm.test('status padrao PENDENTE', () => pm.expect(pm.response.json().status).to.eql('PENDENTE'));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Estudar métodos HTTP\",\n  \"descricao\": \"Revisar a unidade 2\"\n}" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "GET - listar tarefas (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 200', () => pm.response.to.have.status(200));",
+            "pm.test('retorna uma lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas" }
+        },
+        {
+          "name": "GET - buscar tarefa por id (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 200', () => pm.response.to.have.status(200));",
+            "pm.test('id confere', () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('tarefaId')));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas/{{tarefaId}}" }
+        },
+        {
+          "name": "PUT - atualizar tarefa (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 200', () => pm.response.to.have.status(200));",
+            "pm.test('status atualizado', () => pm.expect(pm.response.json().status).to.eql('CONCLUIDA'));"
+          ]}}],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Estudar métodos HTTP\",\n  \"descricao\": \"Unidade 2 revisada\",\n  \"status\": \"CONCLUIDA\"\n}" },
+            "url": "{{baseUrl}}/api/tarefas/{{tarefaId}}"
+          }
+        },
+        {
+          "name": "DELETE - excluir tarefa (204)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 204', () => pm.response.to.have.status(204));"
+          ]}}],
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tarefas/{{tarefaId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Falha",
+      "item": [
+        {
+          "name": "GET - tarefa excluída (404)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 404', () => pm.response.to.have.status(404));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas/{{tarefaId}}" }
+        },
+        {
+          "name": "GET - id não numérico (400)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 400', () => pm.response.to.have.status(400));"
+          ]}}],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas/abc" }
+        },
+        {
+          "name": "POST - título vazio (400)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 400', () => pm.response.to.have.status(400));",
+            "pm.test('aponta o campo titulo', () => pm.expect(pm.response.json().campos).to.have.property('titulo'));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"\"\n}" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "POST - status inválido (400)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 400', () => pm.response.to.have.status(400));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Teste\",\n  \"status\": \"FEITO\"\n}" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "POST - sem JSON (415)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 415', () => pm.response.to.have.status(415));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "text/plain" }],
+            "body": { "mode": "raw", "raw": "Teste" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "PUT - sem status (400)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 400', () => pm.response.to.have.status(400));"
+          ]}}],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Sem status\"\n}" },
+            "url": "{{baseUrl}}/api/tarefas/1"
+          }
+        },
+        {
+          "name": "PUT - id inexistente (404)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 404', () => pm.response.to.have.status(404));"
+          ]}}],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Não existe\",\n  \"status\": \"PENDENTE\"\n}" },
+            "url": "{{baseUrl}}/api/tarefas/999999"
+          }
+        },
+        {
+          "name": "DELETE - id inexistente (404)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('status 404', () => pm.response.to.have.status(404));"
+          ]}}],
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tarefas/999999" }
+        }
+      ]
+    }
+  ]
+}
