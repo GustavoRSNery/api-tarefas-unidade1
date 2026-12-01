@@ -2,7 +2,7 @@
 
 API RESTful para um aplicativo de gerenciamento de tarefas pessoais. Permite **criar, listar, atualizar e excluir** tarefas usando os métodos HTTP `GET`, `POST`, `PUT` e `DELETE`.
 
-Atividade da disciplina **Serviços WEB e API Rest**: configuração e implementação de um projeto autoral com os métodos HTTP.
+**Atividade Processual 1 (Unidade 1)** da disciplina **Serviços WEB e API Rest**: configuração e implementação de um projeto autoral com os métodos HTTP.
 
 ## Tecnologias
 
