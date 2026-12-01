@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarefas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Tarefas</h1>
+    <a href="docs" target="_blank" rel="noopener">Documentacao da API</a>
+  </header>
+
+  <main>
+    <section class="painel">
+      <h2 id="form-titulo">Nova tarefa</h2>
+      <form id="form-tarefa" novalidate>
+        <input type="hidden" id="tarefa-id">
+
+        <label for="titulo">Titulo</label>
+        <input id="titulo" name="titulo" maxlength="100" required autocomplete="off">
+
+        <label for="descricao">Descricao</label>
+        <textarea id="descricao" name="descricao" maxlength="500" rows="3"></textarea>
+
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="PENDENTE">Pendente</option>
+          <option value="EM_ANDAMENTO">Em andamento</option>
+          <option value="CONCLUIDA">Concluida</option>
+        </select>
+
+        <div class="acoes">
+          <button type="submit" id="btn-salvar">Criar</button>
+          <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar edicao</button>
+        </div>
+      </form>
+      <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="painel">
+      <div class="cabecalho-lista">
+        <h2>Lista</h2>
+        <button type="button" id="btn-atualizar" class="secundario">Atualizar</button>
+      </div>
+      <p id="vazio" class="vazio" hidden>Nenhuma tarefa cadastrada.</p>
+      <div class="rolagem">
+        <table id="tabela" hidden>
+          <thead>
+            <tr><th>#</th><th>Titulo</th><th>Descricao</th><th>Status</th><th>Atualizada em</th><th></th></tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
