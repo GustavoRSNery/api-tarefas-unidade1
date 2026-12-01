@@ -1,4 +1,4 @@
-package br.edu.ipog.tarefas.domain;
+package tasks.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

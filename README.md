@@ -162,7 +162,7 @@ A variável `baseUrl` da coleção vale `http://127.0.0.1:8080`.
 ## Estrutura do projeto
 
 ```
-src/main/java/br/edu/ipog/tarefas
+src/main/java/tasks
 ├── controller/   TarefaController         -> rotas HTTP
 ├── service/      TarefaService            -> regras de negócio
 ├── repository/   TarefaRepository         -> acesso ao banco (Spring Data JPA)

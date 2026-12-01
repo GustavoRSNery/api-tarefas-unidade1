@@ -1,11 +1,11 @@
-package br.edu.ipog.tarefas.service;
+package tasks.service;
 
-import br.edu.ipog.tarefas.domain.StatusTarefa;
-import br.edu.ipog.tarefas.domain.Tarefa;
-import br.edu.ipog.tarefas.dto.TarefaAtualizacaoRequest;
-import br.edu.ipog.tarefas.dto.TarefaCriacaoRequest;
-import br.edu.ipog.tarefas.dto.TarefaResponse;
-import br.edu.ipog.tarefas.repository.TarefaRepository;
+import tasks.domain.StatusTarefa;
+import tasks.domain.Tarefa;
+import tasks.dto.TarefaAtualizacaoRequest;
+import tasks.dto.TarefaCriacaoRequest;
+import tasks.dto.TarefaResponse;
+import tasks.repository.TarefaRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

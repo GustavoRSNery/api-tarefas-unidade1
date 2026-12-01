@@ -1,4 +1,4 @@
-package br.edu.ipog.tarefas.service;
+package tasks.service;
 
 public class TarefaNaoEncontradaException extends RuntimeException {
 

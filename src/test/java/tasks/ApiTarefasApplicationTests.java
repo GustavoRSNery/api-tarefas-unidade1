@@ -1,4 +1,4 @@
-package br.edu.ipog.tarefas;
+package tasks;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

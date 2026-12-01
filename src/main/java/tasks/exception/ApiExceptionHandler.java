@@ -1,7 +1,7 @@
-package br.edu.ipog.tarefas.exception;
+package tasks.exception;
 
-import br.edu.ipog.tarefas.domain.StatusTarefa;
-import br.edu.ipog.tarefas.service.TarefaNaoEncontradaException;
+import tasks.domain.StatusTarefa;
+import tasks.service.TarefaNaoEncontradaException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;

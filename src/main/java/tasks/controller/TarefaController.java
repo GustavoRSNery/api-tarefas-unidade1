@@ -1,9 +1,9 @@
-package br.edu.ipog.tarefas.controller;
+package tasks.controller;
 
-import br.edu.ipog.tarefas.dto.TarefaAtualizacaoRequest;
-import br.edu.ipog.tarefas.dto.TarefaCriacaoRequest;
-import br.edu.ipog.tarefas.dto.TarefaResponse;
-import br.edu.ipog.tarefas.service.TarefaService;
+import tasks.dto.TarefaAtualizacaoRequest;
+import tasks.dto.TarefaCriacaoRequest;
+import tasks.dto.TarefaResponse;
+import tasks.service.TarefaService;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;

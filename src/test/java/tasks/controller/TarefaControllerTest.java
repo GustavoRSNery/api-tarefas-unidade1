@@ -1,6 +1,6 @@
-package br.edu.ipog.tarefas.controller;
+package tasks.controller;
 
-import br.edu.ipog.tarefas.repository.TarefaRepository;
+import tasks.repository.TarefaRepository;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -147,7 +147,7 @@ class TarefaControllerTest {
         mvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content("{titulo:"))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().string(not(containsString("Exception"))))
-                .andExpect(content().string(not(containsString("br.edu"))))
+                .andExpect(content().string(not(containsString("tasks."))))
                 .andExpect(content().string(not(containsString("jackson"))));
     }
 

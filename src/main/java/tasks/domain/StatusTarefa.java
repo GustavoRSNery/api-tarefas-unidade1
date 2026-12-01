@@ -1,4 +1,4 @@
-package br.edu.ipog.tarefas.domain;
+package tasks.domain;
 
 public enum StatusTarefa {
     PENDENTE,

@@ -1,7 +1,7 @@
-package br.edu.ipog.tarefas.dto;
+package tasks.dto;
 
-import br.edu.ipog.tarefas.domain.StatusTarefa;
-import br.edu.ipog.tarefas.domain.Tarefa;
+import tasks.domain.StatusTarefa;
+import tasks.domain.Tarefa;
 
 import java.time.Instant;
 
